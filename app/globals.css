@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+/* =========================
+   Root Theme Variables
+========================= */
+
+:root {
+  --background: #030712;
+  --foreground: #f8fafc;
+
+  --primary: #3b82f6;
+  --secondary: #8b5cf6;
+
+  --card: rgba(255, 255, 255, 0.05);
+  --border: rgba(255, 255, 255, 0.08);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* =========================
+   Global Reset
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(circle at top right, #1d4ed8 0%, transparent 30%),
+    radial-gradient(circle at bottom left, #7c3aed 0%, transparent 30%),
+    #030712;
+
+  color: var(--foreground);
+
+  font-family: var(--font-sans);
+
+  overflow-x: hidden;
+}
+
+/* =========================
+   Scrollbar
+========================= */
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #030712;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3b82f6;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2563eb;
+}
+
+/* =========================
+   Text Selection
+========================= */
+
+::selection {
+  background: #2563eb;
+  color: white;
+}
+
+/* =========================
+   Utility Classes
+========================= */
+
+.container-width {
+  width: min(1200px, 92%);
+  margin-inline: auto;
+}
+
+.glass {
+  background: rgba(255,255,255,.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,.08);
+}
+
+.section {
+  padding: 100px 0;
+}
