@@ -30,6 +30,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
 
 body {
@@ -43,6 +44,48 @@ body {
   font-family: var(--font-sans);
 
   overflow-x: hidden;
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* =========================
+   Images
+========================= */
+
+img {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* =========================
+   Links
+========================= */
+
+a {
+  text-decoration: none;
+}
+
+/* =========================
+   Buttons
+========================= */
+
+button {
+  cursor: pointer;
+}
+
+/* =========================
+   Inputs
+========================= */
+
+input,
+textarea {
+  font: inherit;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
 }
 
 /* =========================
@@ -58,16 +101,16 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #3b82f6;
-  border-radius: 20px;
+  background: linear-gradient(#06b6d4, #2563eb);
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #2563eb;
+  background: linear-gradient(#22d3ee, #3b82f6);
 }
 
 /* =========================
-   Text Selection
+   Selection
 ========================= */
 
 ::selection {
@@ -76,7 +119,7 @@ body {
 }
 
 /* =========================
-   Utility Classes
+   Container
 ========================= */
 
 .container-width {
@@ -84,12 +127,36 @@ body {
   margin-inline: auto;
 }
 
+/* =========================
+   Glass Effect
+========================= */
+
 .glass {
-  background: rgba(255,255,255,.05);
+  background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(20px);
-  border: 1px solid rgba(255,255,255,.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+/* =========================
+   Sections
+========================= */
+
 .section {
-  padding: 100px 0;
+  padding: 110px 0;
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 768px) {
+
+  .section {
+    padding: 80px 0;
+  }
+
+  .container-width {
+    width: 92%;
+  }
+
 }

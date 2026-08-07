@@ -4,6 +4,14 @@ import nodemailer from "nodemailer";
 import connectDB from "@/lib/mongodb";
 import Contact from "@/models/Contact";
 
+const transporter = nodemailer.createTransport({
+  service: "gmail",
+  auth: {
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS,
+  },
+});
+
 export async function POST(req: Request) {
   try {
     await connectDB();
@@ -12,46 +20,44 @@ export async function POST(req: Request) {
 
     if (!name || !email || !subject || !message) {
       return NextResponse.json(
-        { success: false, message: "All fields are required." },
-        { status: 400 }
+        {
+          success: false,
+          message: "All fields are required.",
+        },
+        {
+          status: 400,
+        }
       );
     }
 
-    // Save to MongoDB
-    await Contact.create({
-      name,
-      email,
-      subject,
-      message,
-    });
+    // MongoDB Save + Email ek saath
+    await Promise.all([
+      Contact.create({
+        name,
+        email,
+        subject,
+        message,
+      }),
 
-    // Send Email
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS,
-      },
-    });
+      transporter.sendMail({
+        from: process.env.EMAIL_USER,
+        to: process.env.EMAIL_USER,
+        subject: `Portfolio Contact: ${subject}`,
+        html: `
+          <h2>New Contact Form Submission</h2>
 
-    await transporter.sendMail({
-      from: process.env.EMAIL_USER,
-      to: process.env.EMAIL_USER,
-      subject: `Portfolio Contact: ${subject}`,
-      html: `
-        <h2>New Contact Form Submission</h2>
+          <p><strong>Name:</strong> ${name}</p>
 
-        <p><strong>Name:</strong> ${name}</p>
+          <p><strong>Email:</strong> ${email}</p>
 
-        <p><strong>Email:</strong> ${email}</p>
+          <p><strong>Subject:</strong> ${subject}</p>
 
-        <p><strong>Subject:</strong> ${subject}</p>
+          <p><strong>Message:</strong></p>
 
-        <p><strong>Message:</strong></p>
-
-        <p>${message}</p>
-      `,
-    });
+          <p>${message}</p>
+        `,
+      }),
+    ]);
 
     return NextResponse.json({
       success: true,
@@ -59,12 +65,15 @@ export async function POST(req: Request) {
     });
 
   } catch (error) {
-    console.error(error);
+    console.error("❌ CONTACT API ERROR:", error);
 
     return NextResponse.json(
       {
         success: false,
-        message: "Something went wrong.",
+        message:
+          error instanceof Error
+            ? error.message
+            : "Unknown server error",
       },
       {
         status: 500,

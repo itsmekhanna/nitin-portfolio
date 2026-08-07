@@ -19,7 +19,6 @@ const timeline = [
     description:
       "Building production-ready MERN and Next.js applications with modern UI, authentication, REST APIs, scalable architecture and responsive user experiences.",
   },
-
   {
     icon: <BrainCircuit size={24} />,
     title: "Artificial Intelligence",
@@ -28,7 +27,6 @@ const timeline = [
     description:
       "Learning AI integration using OpenAI APIs, prompt engineering, automation workflows and building modern AI-powered SaaS applications.",
   },
-
   {
     icon: <Briefcase size={24} />,
     title: "Open For Opportunities",
@@ -90,9 +88,9 @@ export default function Experience() {
                   delay: index * 0.15,
                 }}
                 whileHover={{
-                  x: 10,
+                  x: 8,
                 }}
-                className="relative ml-16 rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-2xl transition-all duration-300 hover:border-cyan-500/30 hover:shadow-[0_20px_50px_rgba(34,211,238,.12)]"
+                className="relative ml-16 rounded-2xl border border-white/10 bg-white/5 p-8 shadow-lg backdrop-blur-2xl transition-all duration-300 hover:border-cyan-400/40 hover:shadow-[0_20px_50px_rgba(34,211,238,.15)]"
               >
 
                 {/* Icon */}
@@ -108,27 +106,25 @@ export default function Experience() {
                   <div>
 
                     <h3 className="text-2xl font-bold text-white">
-
                       {item.title}
-
                     </h3>
 
                     <p className="mt-2 text-zinc-500">
-
                       {item.period}
-
                     </p>
 
                   </div>
 
-                  <ArrowRight className="text-cyan-400" />
+                  <ArrowRight className="text-cyan-400 transition-transform duration-300 group-hover:translate-x-1" />
+                                    <ArrowRight
+                    size={20}
+                    className="text-cyan-400 transition-transform duration-300 group-hover:translate-x-1"
+                  />
 
                 </div>
 
-                <p className="mt-6 leading-8 text-zinc-400">
-
+                <p className="mt-6 text-base leading-8 text-zinc-400">
                   {item.description}
-
                 </p>
 
               </motion.div>
@@ -140,6 +136,7 @@ export default function Experience() {
         </div>
 
       </div>
+
     </section>
   );
 }

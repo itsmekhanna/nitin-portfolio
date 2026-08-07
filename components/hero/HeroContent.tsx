@@ -12,14 +12,14 @@ export default function HeroContent() {
       initial={{ opacity: 0, x: -60 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.8 }}
-      className="space-y-8"
+      className="space-y-7"
     >
       <div>
-        <p className="text-sm font-semibold uppercase tracking-[8px] text-blue-400">
+        <span className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-2 text-sm font-semibold uppercase tracking-[0.25em] text-cyan-400">
           Welcome To My Portfolio
-        </p>
+        </span>
 
-        <h1 className="mt-6 text-5xl font-black leading-[1.05] text-white md:text-7xl xl:text-[88px]">
+        <h1 className="mt-6 text-5xl font-black leading-tight text-white sm:text-6xl md:text-7xl xl:text-[88px]">
           Ni
           <span className="text-red-500">t</span>
           in
@@ -30,7 +30,7 @@ export default function HeroContent() {
         </h1>
       </div>
 
-      <div className="h-14 text-2xl font-bold text-blue-400 md:text-4xl">
+      <div className="min-h-[56px] text-2xl font-bold text-blue-400 md:text-4xl">
         <TypeAnimation
           sequence={[
             "Full Stack Developer",
@@ -47,14 +47,14 @@ export default function HeroContent() {
         />
       </div>
 
-      <p className="max-w-2xl text-lg leading-9 text-zinc-400">
-        I build modern, scalable and high-performance web applications
-        using React, Next.js, Node.js, Express and MongoDB.
+      <p className="max-w-2xl text-base leading-8 text-zinc-400 sm:text-lg">
+        I build modern, scalable and high-performance web applications using
+        React, Next.js, Node.js, Express and MongoDB.
       </p>
 
       {/* Buttons */}
 
-      <div className="flex flex-wrap items-center gap-5 pt-2">
+      <div className="flex flex-wrap gap-4 pt-2">
         <Button>Hire Me</Button>
 
         <a href="/resume.pdf" download>
@@ -66,26 +66,24 @@ export default function HeroContent() {
 
       {/* Social Icons */}
 
-      <div className="mt-8 flex items-center gap-5 text-3xl">
-
+      <div className="flex items-center gap-4 pt-2">
         <a
           href="#"
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-xl border border-white/10 p-3 text-zinc-400 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400 hover:text-cyan-400"
+          className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 text-zinc-400 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400 hover:text-cyan-400"
         >
-          <FaGithub />
+          <FaGithub size={22} />
         </a>
 
         <a
           href="#"
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-xl border border-white/10 p-3 text-zinc-400 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400 hover:text-cyan-400"
+          className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 text-zinc-400 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400 hover:text-cyan-400"
         >
-          <FaLinkedin />
+          <FaLinkedin size={22} />
         </a>
-
       </div>
     </motion.div>
   );

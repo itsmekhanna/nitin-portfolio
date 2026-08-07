@@ -53,7 +53,7 @@ export default function Skills() {
           subtitle="Tech Stack"
         />
 
-        <div className="mt-16 grid gap-7 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
 
           {skills.map((skill, index) => (
             <motion.div
@@ -66,22 +66,23 @@ export default function Skills() {
                 duration: 0.5,
               }}
               whileHover={{
-                y: -10,
-                scale: 1.04,
+                y: -8,
+                scale: 1.03,
               }}
-              className="group glass rounded-3xl border border-white/10 p-7 text-center transition-all duration-300 hover:border-blue-500/40 hover:shadow-[0_0_30px_rgba(59,130,246,.2)]"
+              className="group glass flex h-full flex-col items-center rounded-2xl border border-white/10 p-6 text-center shadow-lg transition-all duration-300 hover:border-cyan-400/40 hover:shadow-[0_18px_40px_rgba(34,211,238,.18)]"
             >
-              <div className="flex justify-center text-blue-400 transition duration-300 group-hover:scale-110">
+                            <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-cyan-500/10 text-cyan-400 transition-all duration-300 group-hover:scale-110 group-hover:bg-cyan-500/20">
                 {skill.icon}
               </div>
 
-              <h3 className="mt-5 text-lg font-bold text-white">
+              <h3 className="mt-5 text-xl font-bold text-white">
                 {skill.name}
               </h3>
 
-              <span className="mt-4 inline-block rounded-full bg-blue-500/10 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-blue-300">
+              <span className="mt-5 rounded-full border border-cyan-500/20 bg-cyan-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-cyan-300">
                 {skill.level}
               </span>
+
             </motion.div>
           ))}
 

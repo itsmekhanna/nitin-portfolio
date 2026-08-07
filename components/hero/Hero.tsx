@@ -11,7 +11,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen overflow-hidden flex items-center"
+      className="relative flex min-h-screen items-center overflow-hidden pt-32 pb-16 md:pt-36 lg:pt-40"
     >
       {/* Background Effects */}
 
@@ -28,7 +28,7 @@ export default function Hero() {
 
       <div className="container-width relative z-10">
 
-        <div className="grid lg:grid-cols-[1.0fr_0.9fr] gap-20 xl:gap-28 items-center">
+        <div className="grid items-center gap-16 lg:grid-cols-[1fr_0.9fr] xl:gap-24">
 
           <HeroContent />
 
@@ -36,10 +36,11 @@ export default function Hero() {
 
         </div>
 
-        <HeroStats />
+        <div className="mt-20">
+          <HeroStats />
+        </div>
 
       </div>
-
     </section>
   );
 }

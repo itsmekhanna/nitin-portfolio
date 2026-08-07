@@ -18,7 +18,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 left-0 z-50 w-full border-b border-white/10 bg-zinc-950/40 backdrop-blur-2xl">
+    <header className="fixed inset-x-0 top-0 z-50 h-20 border-b border-white/10 bg-[#071325]/80 backdrop-blur-xl">
       <div className="container-width flex h-20 items-center justify-between">
 
         {/* Logo */}
@@ -50,12 +50,12 @@ export default function Navbar() {
           ))}
         </nav>
 
-        {/* Resume */}
+        {/* Resume Button */}
 
         <a
           href="/resume.pdf"
           download
-          className="hidden rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-6 py-3 font-semibold text-white shadow-lg transition duration-300 hover:scale-105 hover:shadow-cyan-500/40 lg:block"
+          className="hidden h-11 items-center justify-center rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-6 font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-cyan-500/40 lg:inline-flex"
         >
           Resume
         </a>
@@ -63,11 +63,12 @@ export default function Navbar() {
         {/* Mobile Menu Button */}
 
         <button
-          className="text-white lg:hidden"
           onClick={() => setOpen(!open)}
+          className="rounded-lg p-2 text-white transition hover:bg-white/10 lg:hidden"
         >
-          {open ? <X size={28} /> : <Menu size={28} />}
+          {open ? <X size={30} /> : <Menu size={30} />}
         </button>
+
       </div>
 
       {/* Mobile Menu */}
@@ -75,20 +76,20 @@ export default function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: -25 }}
+            initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -25 }}
+            exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.25 }}
-            className="border-t border-white/10 bg-zinc-950/95 backdrop-blur-2xl lg:hidden"
+            className="absolute left-0 top-20 w-full border-b border-white/10 bg-[#071325]/95 backdrop-blur-2xl shadow-2xl lg:hidden"
           >
-            <div className="flex flex-col gap-6 p-6">
+            <div className="container-width flex flex-col gap-5 py-6">
 
               {links.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="text-lg text-zinc-300 transition hover:text-cyan-400"
+                  className="text-lg font-medium text-zinc-300 transition hover:text-cyan-400"
                 >
                   {link.name}
                 </a>
@@ -97,7 +98,7 @@ export default function Navbar() {
               <a
                 href="/resume.pdf"
                 download
-                className="rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 py-3 text-center font-semibold text-white"
+                className="mt-2 inline-flex h-12 items-center justify-center rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-6 font-semibold text-white transition-all duration-300 hover:shadow-cyan-500/40"
               >
                 Download Resume
               </a>
