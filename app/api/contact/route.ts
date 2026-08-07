@@ -6,6 +6,8 @@ import Contact from "@/models/Contact";
 
 const transporter = nodemailer.createTransport({
   service: "gmail",
+  pool: true,
+  maxConnections: 5,
   auth: {
     user: process.env.EMAIL_USER,
     pass: process.env.EMAIL_PASS,
@@ -30,34 +32,39 @@ export async function POST(req: Request) {
       );
     }
 
-    // MongoDB Save + Email ek saath
-    await Promise.all([
-      Contact.create({
-        name,
-        email,
-        subject,
-        message,
-      }),
+    const savePromise = Contact.create({
+      name,
+      email,
+      subject,
+      message,
+    });
 
-      transporter.sendMail({
-        from: process.env.EMAIL_USER,
-        to: process.env.EMAIL_USER,
-        subject: `Portfolio Contact: ${subject}`,
-        html: `
-          <h2>New Contact Form Submission</h2>
+    const emailPromise = transporter.sendMail({
+      from: process.env.EMAIL_USER,
+      to: process.env.EMAIL_USER,
+      subject: `🚀 Portfolio Contact - ${subject}`,
+      html: `
+        <h2>New Portfolio Contact</h2>
 
-          <p><strong>Name:</strong> ${name}</p>
+        <hr/>
 
-          <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Name:</strong> ${name}</p>
 
-          <p><strong>Subject:</strong> ${subject}</p>
+        <p><strong>Email:</strong> ${email}</p>
 
-          <p><strong>Message:</strong></p>
+        <p><strong>Subject:</strong> ${subject}</p>
 
-          <p>${message}</p>
-        `,
-      }),
-    ]);
+        <p><strong>Message:</strong></p>
+
+        <p>${message}</p>
+
+        <hr/>
+
+        <small>Sent from Portfolio Contact Form</small>
+      `,
+    });
+
+    await Promise.all([savePromise, emailPromise]);
 
     return NextResponse.json({
       success: true,
@@ -65,15 +72,13 @@ export async function POST(req: Request) {
     });
 
   } catch (error) {
-    console.error("❌ CONTACT API ERROR:", error);
+
+    console.error("CONTACT API ERROR:", error);
 
     return NextResponse.json(
       {
         success: false,
-        message:
-          error instanceof Error
-            ? error.message
-            : "Unknown server error",
+        message: "Something went wrong.",
       },
       {
         status: 500,
